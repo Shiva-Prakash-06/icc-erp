@@ -303,8 +303,11 @@ class ProductionCompletionTestCase(unittest.TestCase):
         self.assertIsNone(find_user_for_reset(token))
 
     def test_password_policy_checks_common_and_breached_passwords(self):
+        # No minimum length for the beta: a short password is accepted,
+        # an empty one is not.
+        self.assertTrue(validate_password("short"))
         with self.assertRaises(ValueError):
-            validate_password("short")
+            validate_password("")
         with self.assertRaises(ValueError):
             validate_password("password123")
         self.app.config["BREACHED_PASSWORD_CHECK_MODE"] = "live"
@@ -417,7 +420,8 @@ class ProductionCompletionTestCase(unittest.TestCase):
         response = self.client.get("/reset-password")
         html = response.get_data(as_text=True)
         self.assertIn("Set your password", html)
-        self.assertIn("At least 12 characters", html)
+        self.assertIn("Not a commonly used password", html)
+        self.assertNotIn("12 characters", html)
         self.assertNotIn("Security Protocol", html)
 
     def test_live_drive_metadata_and_restricted_visibility_policy(self):

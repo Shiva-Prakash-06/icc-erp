@@ -1,8 +1,13 @@
 # ICC — user testing guide
 
 This guide is for people testing the app before it goes live. The test site
-has made-up records. Do not type in real student, staff, money, health or
-private details.
+holds ICC's real 2026 records, taken from the files in `references/`: the
+eight events in the 2026 ICC events summary (Coffee Meet & Greet with its
+volunteers, actions, programme and report), and the International Summer
+School 2026 with its checklist, day-by-day itinerary and buddy pairs.
+Nothing else is filled in, so there are no money requests or approvals
+until a tester makes them. Treat the names you see as real, and do not type
+in money, health or other private details.
 
 Each role has one short journey below. If anything takes more presses than
 the journey says, or a word on screen is hard to understand, write it down —
@@ -46,8 +51,8 @@ Do these in order. Each one is checked before the next.
      and `GOOGLE_SERVICE_ACCOUNT_JSON` = the whole key file. Keep
      `DISABLE_EXTERNAL_INTEGRATIONS=true`.
    - The folder is currently viewable by anyone with its link, and files
-     uploaded into it inherit that. That is fine for made-up beta records;
-     set it to **Restricted** before any real document goes in.
+     uploaded into it inherit that. The beta now holds real names, so set it
+     to **Restricted**.
 3. The version under test is on `main`, and Vercel has finished deploying
    it (Vercel → Deployments shows it **Ready**). Then every line below must
    print 200:
@@ -71,7 +76,7 @@ Do these in order. Each one is checked before the next.
    .venv/bin/flask --app run.py seed-beta
    ```
 
-   Last seeded: 14 November 2026.
+   Last seeded: 16 November 2026, with real records only.
 5. Send each tester their username and one-time password privately, one
    person at a time — never in a group chat or a shared document.
 
@@ -103,7 +108,9 @@ opened again.
 | `cultural1`, `cultural2` | ICC Culturals head | Do the Culturals team's work on any ICC or IGP event. |
 | `igp1`, `igp2` | IGP head | Run IGP programmes. |
 
-There is no volunteer account. To test as a volunteer, sign up as someone new
+Accounts are named by role ("Faculty 1", "Events Head 1"). A tester can put
+their own name on theirs under **Account → Your details**. There is no
+volunteer account. To test as a volunteer, sign up as someone new
 (below).
 
 ## Before you begin
@@ -117,11 +124,11 @@ There is no volunteer account. To test as a volunteer, sign up as someone new
 
 1. Open the link the coordinator gave you.
 2. Type your username and the one-time password, and press **Sign in**.
-3. Pick your own new password when asked. It must be at least 12 characters.
+3. Pick your own new password when asked.
    Press **Go to My work**. My work is where you do things, and where every
    journey below starts.
 4. Check that the bottom of the sidebar shows your name and role.
-5. Press **Campuses** in the sidebar: four campus tiles. Press one to see its
+5. Press **Campuses** in the sidebar: the Central Campus tile. Press it to see its
    ICC events and IGP programmes, and press a programme to see its actions.
    These pages are for looking only — nothing is ticked there. From your next
    sign-in on, this is the page you land on; press **My work** to get back to

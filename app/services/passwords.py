@@ -25,8 +25,8 @@ COMMON_PASSWORDS = {
 
 
 def validate_password(password):
-    if len(password or "") < 12:
-        raise ValueError("Password must contain at least 12 characters.")
+    if not password:
+        raise ValueError("Enter a password.")
     if password.lower() in COMMON_PASSWORDS:
         raise ValueError("This password is too common.")
     if current_app.config.get("BREACHED_PASSWORD_CHECK_MODE", "disabled") != "live":

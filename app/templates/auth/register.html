@@ -45,10 +45,10 @@
         <div class="aurora-field">
             <label for="password" class="aurora-label">Password</label>
             <div class="d-flex gap-2">
-                <input type="password" id="password" name="password" class="aurora-input" placeholder="At least 12 characters" minlength="12" required autocomplete="new-password" aria-describedby="password-requirements{% if field_errors and field_errors.password %} password-error{% endif %}"{% if field_errors and field_errors.password %} aria-invalid="true"{% endif %}>
+                <input type="password" id="password" name="password" class="aurora-input" required autocomplete="new-password" aria-describedby="password-requirements{% if field_errors and field_errors.password %} password-error{% endif %}"{% if field_errors and field_errors.password %} aria-invalid="true"{% endif %}>
                 <button type="button" class="aurora-button--outline-info" data-ui-toggle="password-reveal" data-ui-target="#password" aria-pressed="false">Show</button>
             </div>
-            <p id="password-requirements" class="small text-muted mt-2 mb-0">At least 12 letters, numbers or symbols. Tap Show to check it.</p>
+            <p id="password-requirements" class="small text-muted mt-2 mb-0">Not a commonly used password. Tap Show to check it.</p>
             {{ field_error('password') }}
         </div>
 
